@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HM.WOO | 우해민 UI 퍼블리셔 포트폴리오</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- NanumSquare Neo Webfont CDN -->
+    <link href="https://webfontworld.github.io/NanumSquareNeo/NanumSquareNeo.css" rel="stylesheet">
+    <!-- Tailwind Custom Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"NanumSquareNeo"', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            bg: '#F6F3FB',
+                            surface: '#EDE7F6',
+                            card: '#FFFFFF',
+                            accent: '#7C5CFA',
+                            accentHover: '#6341F2',
+                            accentSoft: '#E9E2FF',
+                            text: '#1F1B2E',
+                            muted: '#5D5670',
+                            border: '#E2DAE9'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(124, 92, 250, 0.12)',
+                        'card': '0 8px 24px -8px rgba(30, 27, 36, 0.06)',
+                        'modal': '0 24px 60px -12px rgba(30, 27, 36, 0.22)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'NanumSquareNeo', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #F6F3FB;
+            color: #1F1B2E;
+            line-height: 1.75;
+            overflow-x: hidden;
+        }
+        /* Scroll Fade-up Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Subtle gradient background accents */
+        .hero-glow {
+            background: radial-gradient(circle at 75% 25%, rgba(124, 92, 250, 0.14) 0%, rgba(237, 231, 246, 0.4) 40%, rgba(246, 243, 251, 0) 70%);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F6F3FB;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D5CBE6;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7C5CFA;
+        }
+        /* Modal animation */
+        .modal-enter {
+            animation: modalIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.96) translateY(12px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        /* Active filter button */
+        .filter-btn.active {
+            background-color: #7C5CFA;
+            color: #FFFFFF;
+            border-color: #7C5CFA;
+            box-shadow: 0 6px 18px -6px rgba(124, 92, 250, 0.55);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pastel-accent selection:text-white">
+
+    <!-- Header / Navigation -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-pastel-bg/80 backdrop-blur-md border-b border-transparent">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <a href="#hero" class="text-xl font-extrabold tracking-tight text-pastel-text flex items-center gap-2 group">
+                <span class="w-8 h-8 rounded-xl bg-pastel-accent text-white flex items-center justify-center text-sm shadow-soft group-hover:scale-105 transition-transform">H</span>
+                <span>HM<span class="text-pastel-accent">.</span>WOO</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-pastel-muted">
+                <a href="#about" class="hover:text-pastel-accent transition-colors">About</a>
+                <a href="#works" class="hover:text-pastel-accent transition-colors">Works</a>
+                <a href="#career" class="hover:text-pastel-accent transition-colors">Career</a>
+                <a href="#skills" class="hover:text-pastel-accent transition-colors">Skills</a>
+                <a href="#contact" class="px-5 py-2.5 rounded-full bg-pastel-text text-white hover:bg-pastel-accent transition-all shadow-sm">Contact</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" aria-label="메뉴 열기" class="md:hidden p-2.5 rounded-xl bg-white border border-pastel-border text-pastel-text hover:text-pastel-accent transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-t border-pastel-border px-5 py-4 space-y-2 shadow-card">
+            <a href="#about" class="block py-2 text-sm font-bold text-pastel-muted hover:text-pastel-accent">About</a>
+            <a href="#works" class="block py-2 text-sm font-bold text-pastel-muted hover:text-pastel-accent">Works</a>
+            <a href="#career" class="block py-2 text-sm font-bold text-pastel-muted hover:text-pastel-accent">Career</a>
+            <a href="#skills" class="block py-2 text-sm font-bold text-pastel-muted hover:text-pastel-accent">Skills</a>
+            <a href="#contact" class="block py-2 text-sm font-bold text-pastel-accent">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="relative pt-32 pb-20 md:pt-44 md:pb-28 hero-glow overflow-hidden">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-3 px-3 py-1.5 pr-4 rounded-full bg-white border border-pastel-border shadow-sm mb-8 reveal active">
+                        <div class="w-9 h-9 rounded-full overflow-hidden border border-pastel-border bg-pastel-accentSoft flex items-center justify-center shrink-0">
+                            <img src="KakaoTalk_20251223_223412.jpg" alt="우해민 프로필 사진" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <span class="hidden w-full h-full items-center justify-center text-xs font-extrabold text-pastel-accent">HM</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-pastel-accent animate-pulse"></span>
+                            <span class="text-xs font-bold tracking-wide text-pastel-accent uppercase">Web Publisher & UI Developer</span>
+                        </div>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-pastel-text leading-[1.3] mb-7 reveal active">
+                        디자인을 해석하고,<br>
+                        <span class="text-pastel-accent">사용자의 흐름을 구현하는</span><br>
+                        UI 퍼블리셔 우해민입니다.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-pastel-muted leading-[1.85] mb-9 max-w-2xl reveal active">
+                        한국엡손, 삼성닷컴, 두산그룹, 유니세프 등 다양한 브랜드와 공공 웹 프로젝트를 수행하며,
+                        기획의 의도와 디자인을 정확하고 유연한 코드로 연결해 왔습니다.
+                    </p>
+
+                    <!-- Keywords -->
+                    <div class="flex flex-wrap gap-2.5 mb-11 reveal active">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-white/90 border border-pastel-border text-xs font-bold text-pastel-muted"># Semantic Markup</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-white/90 border border-pastel-border text-xs font-bold text-pastel-muted"># UI/UX Interaction</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-white/90 border border-pastel-border text-xs font-bold text-pastel-muted"># Design-to-Code</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-white/90 border border-pastel-border text-xs font-bold text-pastel-muted"># Responsive Web</span>
+                    </div>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-wrap items-center gap-4 reveal active">
+                        <a href="#works" class="px-7 py-4 rounded-2xl bg-pastel-accent hover:bg-pastel-accentHover text-white font-bold text-sm sm:text-base shadow-soft transition-all hover:-translate-y-0.5">
+                            대표 프로젝트 보기
+                        </a>
+                        <a href="#contact" class="px-7 py-4 rounded-2xl bg-white hover:bg-pastel-surface border border-pastel-border text-pastel-text font-bold text-sm sm:text-base transition-all hover:-translate-y-0.5">
+                            이력 요약 · 연락하기
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About & Perspective Section -->
+        <section id="about" class="py-20 md:py-28 bg-white/60 border-y border-pastel-border/70">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal">
+                    <div>
+                        <span class="text-xs font-extrabold tracking-widest text-pastel-accent uppercase block mb-2">About & Perspective</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-pastel-text tracking-tight">코드 너머의 구조와<br class="sm:hidden"> 사람을 읽는 힘</h2>
+                    </div>
+                    <p class="text-sm sm:text-base text-pastel-muted max-w-md leading-[1.8]">
+                        단순히 화면을 그리는 것을 넘어, 다양한 산업 현장에서 체득한 구조적 사고와 커뮤니케이션 역량을 웹 구현에 녹여냅니다.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                    <!-- Strength 1 -->
+                    <div class="bg-white rounded-3xl p-8 border border-pastel-border shadow-card hover:shadow-soft transition-all duration-300 reveal">
+                        <div class="w-12 h-12 rounded-2xl bg-pastel-accentSoft text-pastel-accent flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-pastel-text mb-3">정확한 구현과 컴포넌트 설계</h3>
+                        <p class="text-sm text-pastel-muted leading-[1.8] mb-5">
+                            HTML5, CSS3/SCSS, JavaScript를 기반으로 재사용 가능한 컴포넌트 구조를 설계합니다. <code class="px-1.5 py-0.5 rounded bg-pastel-surface text-pastel-accent font-semibold text-xs">use strict</code> 모드 기반 결함 개선 및 GSAP, Swiper 등 인터랙션 라이브러리를 능숙하게 커스터마이징합니다.
+                        </p>
+                        <div class="pt-4 border-t border-pastel-border/60 text-xs font-bold text-pastel-accent">
+                            Clean Markup · Cross Browsing · Motion
+                        </div>
+                    </div>
+
+                    <!-- Strength 2 -->
+                    <div class="bg-white rounded-3xl p-8 border border-pastel-border shadow-card hover:shadow-soft transition-all duration-300 reveal" style="transition-delay: 80ms;">
+                        <div class="w-12 h-12 rounded-2xl bg-pastel-accentSoft text-pastel-accent flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-pastel-text mb-3">디자인과 개발 사이의 통역사</h3>
+                        <p class="text-sm text-pastel-muted leading-[1.8] mb-5">
+                            마케팅·기획팀, 디자이너, 백엔드 개발자와 협업하며 전문 용어를 명확히 조율합니다. Notion과 옵시디언을 활용해 수정 이력, UI 의도, 기능 기준점을 체계적으로 문서화하여 팀의 생산성을 높입니다.
+                        </p>
+                        <div class="pt-4 border-t border-pastel-border/60 text-xs font-bold text-pastel-accent">
+                            Collaboration · Documentation · Notion
+                        </div>
+                    </div>
+
+                    <!-- Strength 3 -->
+                    <div class="bg-white rounded-3xl p-8 border border-pastel-border shadow-card hover:shadow-soft transition-all duration-300 reveal" style="transition-delay: 160ms;">
+                        <div class="w-12 h-12 rounded-2xl bg-pastel-accentSoft text-pastel-accent flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-pastel-text mb-3">실행력과 유연한 확장성</h3>
+                        <p class="text-sm text-pastel-muted leading-[1.8] mb-5">
+                            새로운 UI 요구사항이나 라이브러리를 만나면 빠르게 테스트하고 적용합니다. 탄탄한 웹 표준 기본기를 바탕으로 React, Next.js 등 <strong class="text-pastel-text">모던 프론트엔드 환경으로의 기초 학습</strong>을 꾸준히 이어가고 있습니다.
+                        </p>
+                        <div class="pt-4 border-t border-pastel-border/60 text-xs font-bold text-pastel-accent">
+                            Adaptability · Continuous Learning
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Selected Works Section -->
+        <section id="works" class="py-20 md:py-28">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
+                    <div>
+                        <span class="text-xs font-extrabold tracking-widest text-pastel-accent uppercase block mb-2">Selected Works</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-pastel-text tracking-tight">주요 프로젝트 아카이브</h2>
+                    </div>
+
+                    <!-- Category Filter Buttons -->
+                    <div class="flex flex-wrap gap-2" id="filter-container">
+                        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-pastel-border bg-white text-pastel-muted hover:text-pastel-accent transition-all">전체</button>
+                        <button data-filter="commerce" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-pastel-border bg-white text-pastel-muted hover:text-pastel-accent transition-all">웹·커머스</button>
+                        <button data-filter="interaction" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-pastel-border bg-white text-pastel-muted hover:text-pastel-accent transition-all">인터랙션·기업</button>
+                        <button data-filter="public" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-pastel-border bg-white text-pastel-muted hover:text-pastel-accent transition-all">공공·콘텐츠</button>
+                        <button data-filter="archive" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-pastel-border bg-white text-pastel-muted hover:text-pastel-accent transition-all">아카이브</button>
+                    </div>
+                </div>
+
+                <!-- Projects Grid (Populated via JS) -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+            </div>
+        </section>
+
+        <!-- Career Timeline Section -->
+        <section id="career" class="py-20 md:py-28 bg-pastel-surface/60 border-y border-pastel-border/80">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                <div class="text-center mb-16 reveal">
+                    <span class="text-xs font-extrabold tracking-widest text-pastel-accent uppercase block mb-2">Career Timeline</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-pastel-text tracking-tight mb-4">웹 퍼블리싱 경력 타임라인</h2>
+                    <p class="text-sm sm:text-base text-pastel-muted max-w-xl mx-auto">
+                        대기업·커머스 운영부터 브랜드 인터랙션, 공공기관 리뉴얼까지 일관되게 쌓아온 웹 구축 실무 경력입니다.
+                    </p>
+                </div>
+
+                <div class="relative border-l-2 border-pastel-accent/30 pl-7 sm:pl-10 space-y-10 ml-3 sm:ml-6">
+                    <!-- Item 1: Epson -->
+                    <div class="relative reveal">
+                        <span class="absolute -left-[37px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-pastel-accent ring-4 ring-pastel-surface"></span>
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-pastel-border shadow-card">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-pastel-accentSoft text-pastel-accent">2024.10 ~ 2025.06</span>
+                                <span class="text-xs font-bold text-pastel-muted">9개월 · 웹마스터, GUI, 반응형웹, 웹표준·웹접근성</span>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-pastel-text">한국맨파워센터 (한국엡손 파견) <span class="text-sm font-semibold text-pastel-muted ml-1">Admin Team 프리랜서</span></h3>
+                            <p class="text-sm text-pastel-muted mt-3 leading-[1.8]">
+                                엡손라운지 및 한국엡손 홈페이지 리뉴얼, 고객지원 페이지 리마스터링, flexbox UI 개선, JS/가상태그 기반 제품 필터링 및 게시판 데이터 입출력 시각화·연동 업무를 수행했습니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Vstones -->
+                    <div class="relative reveal">
+                        <span class="absolute -left-[37px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-white border-4 border-pastel-accent"></span>
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-pastel-border shadow-card">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-pastel-surface text-pastel-text">2023.11 ~ 2024.02</span>
+                                <span class="text-xs font-bold text-pastel-muted">4개월 · 웹마스터, GUI, 반응형웹, 웹표준·웹접근성</span>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-pastel-text">비스톤스 <span class="text-sm font-semibold text-pastel-muted ml-1">테크 2팀 대리 팀원</span></h3>
+                            <p class="text-sm text-pastel-muted mt-3 leading-[1.8]">
+                                삼성닷컴/갤럭시 캠퍼스 스토어 이벤트 허브 및 제품 페이지 운영·유지보수(갤럭시탭 S9 런칭, 갤럭시 AI 사전공개 등)와 반응형 앵커 스크립트 개선, 로컬스토리지 기반 공유 일기장 프로토타입을 제작했습니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: Poem Creative -->
+                    <div class="relative reveal">
+                        <span class="absolute -left-[37px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-white border-4 border-pastel-accent"></span>
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-pastel-border shadow-card">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-pastel-surface text-pastel-text">2022.03 ~ 2023.06</span>
+                                <span class="text-xs font-bold text-pastel-muted">1년 4개월 · GUI, 반응형웹, 인터페이스</span>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-pastel-text">포엠크리에이티브 <span class="text-sm font-semibold text-pastel-muted ml-1">개발팀 대리 팀원</span></h3>
+                            <p class="text-sm text-pastel-muted mt-3 leading-[1.8]">
+                                두산건설/두산위브/골프단, 유니세프(어린이날 100주년·달력그림그리기 공모전), 토페스(TOPES), 환경시설관리주식회사(현 리뉴어스) 웹 구축 및 GSAP/Swiper/Splide 인터랙션 개발을 담당했습니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 4: Design Pumpkin -->
+                    <div class="relative reveal">
+                        <span class="absolute -left-[37px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-white border-4 border-pastel-accent"></span>
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-pastel-border shadow-card">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-pastel-surface text-pastel-text">2019.07 ~ 2021.03</span>
+                                <span class="text-xs font-bold text-pastel-muted">1년 9개월 · 웹마스터, GUI, 반응형웹, 웹표준·웹접근성</span>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-pastel-text">디자인펌킨 <span class="text-sm font-semibold text-pastel-muted ml-1">온라인사업부 사원 팀원</span></h3>
+                            <p class="text-sm text-pastel-muted mt-3 leading-[1.8]">
+                                써니아일랜드(3개 사이트), 수원시비정규직노동자복지센터, 제주벌꿀영농조합, 경기도공공보건의료지원단, 아주대학교 SOFTCON, 신구대학교 입학 웹진, IP보호 컨퍼런스, e수원뉴스 와글와글수원 웹진 및 자사 블로그 운영을 담당했습니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills, Education & Certifications -->
+        <section id="skills" class="py-20 md:py-28">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="mb-14 reveal">
+                    <span class="text-xs font-extrabold tracking-widest text-pastel-accent uppercase block mb-2">Skills & Capabilities</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-pastel-text tracking-tight mb-3">현대적 역량 기반 기술 스택</h2>
+                    <p class="text-sm sm:text-base text-pastel-muted max-w-2xl">
+                        단순한 기술 나열을 넘어, 실무에서의 문제 해결 방식과 최신 프론트엔드·UI 개발 트렌드에 맞춘 핵심 역량으로 재구성했습니다.
+                    </p>
+                </div>
+
+                <!-- 6-Card Modern Skills Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+                    <!-- Skill 1 -->
+                    <div class="bg-white rounded-3xl p-7 border border-pastel-border shadow-card hover:shadow-soft transition-all reveal">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-pastel-accentSoft text-pastel-accent text-[11px] font-extrabold mb-4">Core Markup</span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-pastel-text mb-2.5">Semantic HTML & Accessibility</h3>
+                        <p class="text-sm text-pastel-muted leading-[1.75] mb-4">
+                            시맨틱 마크업, 웹 표준·웹 접근성(KWCAG) 준수, 다양한 디바이스와 브라우저 환경의 크로스 브라우징 대응.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-3 border-t border-pastel-border/60">
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-bg text-[11px] font-bold text-pastel-muted">Semantic HTML</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-bg text-[11px] font-bold text-pastel-muted">KWCAG</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-bg text-[11px] font-bold text-pastel-muted">Cross Browsing</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill 2 -->
+                    <div class="bg-white rounded-3xl p-7 border border-pastel-border shadow-card hover:shadow-soft transition-all reveal" style="transition-delay: 50ms;">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-pastel-accentSoft text-pastel-accent text-[11px] font-extrabold mb-4">Styling System</span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-pastel-text mb-2.5">Modern CSS Architecture</h3>
+                        <p class="text-sm text-pastel-muted leading-[1.75] mb-4">
+                            Flexbox·Grid 기반 반응형 레이아웃 설계, SCSS 모듈화 및 재사용 가능한 디자인 시스템 구현.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-3 border-t border-pastel-border/60">
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-bg text-[11px] font-bold text-pastel-muted">Flexbox / Grid</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-bg text-[11px] font-bold text-pastel-muted">SCSS 모듈화</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-bg text-[11px] font-bold text-pastel-muted">Responsive UI</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill 3 -->
+                    <div class="bg-white rounded-3xl p-7 border border-pastel-border shadow-card hover:shadow-soft transition-all reveal" style="transition-delay: 100ms;">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-pastel-accentSoft text-pastel-accent text-[11px] font-extrabold mb-4">Logic & Interaction</span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-pastel-text mb-2.5">JavaScript (ES6+) & Basic Data</h3>
+                        <p class="text-sm text-pastel-muted leading-[1.75] mb-4">
+                            UI 제어 및 컴포넌트식 JS 설계, <code class="px-1 py-0.5 rounded bg-pastel-surface text-pastel-accent text-xs font-bold">use strict</code> 결함 개선, LocalStorage 기초 CRUD 및 유효성 검증. AJAX 등 비동기 데이터 연동은 기초 이론 위주로 이해하고 있습니다.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-3 border-t border-pastel-border/60">
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-bg text-[11px] font-bold text-pastel-muted">ES6+</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-bg text-[11px] font-bold text-pastel-muted">LocalStorage</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-bg text-[11px] font-bold text-pastel-muted">AJAX 기초 이해</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill 4 -->
+                    <div class="bg-white rounded-3xl p-7 border border-pastel-border shadow-card hover:shadow-soft transition-all reveal">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-pastel-accentSoft text-pastel-accent text-[11px] font-extrabold mb-4">Motion & UI</span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-pastel-text mb-2.5">Interaction & Motion Engineering</h3>
+                        <p class="text-sm text-pastel-muted leading-[1.75] mb-4">
+                            GSAP ScrollTrigger, Swiper, Splide, fullPage.js, AOS 등 주요 인터랙션 라이브러리의 한계를 이해하고 실무에 맞게 커스터마이징.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-3 border-t border-pastel-border/60">
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-bg text-[11px] font-bold text-pastel-muted">GSAP</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-bg text-[11px] font-bold text-pastel-muted">Swiper / Splide</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-bg text-[11px] font-bold text-pastel-muted">fullPage.js</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill 5 -->
+                    <div class="bg-white rounded-3xl p-7 border border-pastel-border shadow-card hover:shadow-soft transition-all reveal" style="transition-delay: 50ms;">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-pastel-accentSoft text-pastel-accent text-[11px] font-extrabold mb-4">Learning & Growth</span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-pastel-text mb-2.5">Modern Frontend (기초 학습)</h3>
+                        <p class="text-sm text-pastel-muted leading-[1.75] mb-4">
+                            React, Next.js, TypeScript의 기초 이론 과정을 짧게 학습하며 컴포넌트 구조와 동작 원리를 이해한 단계입니다. 실무 협업 시 빠르게 적응할 수 있는 기반을 다지고 있습니다.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-3 border-t border-pastel-border/60">
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-bg text-[11px] font-bold text-pastel-muted">React (기초)</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-bg text-[11px] font-bold text-pastel-muted">Next.js (기초)</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-bg text-[11px] font-bold text-pastel-muted">지속 학습 중</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill 6 -->
+                    <div class="bg-white rounded-3xl p-7 border border-pastel-border shadow-card hover:shadow-soft transition-all reveal" style="transition-delay: 100ms;">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-pastel-accentSoft text-pastel-accent text-[11px] font-extrabold mb-4">Collaboration</span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-pastel-text mb-2.5">Design-to-Code & Workflow</h3>
+                        <p class="text-sm text-pastel-muted leading-[1.75] mb-4">
+                            Photoshop 그래픽 최적화, Git 버전 관리, Notion·Obsidian 기반 이슈 및 컴포넌트 문서화, VSCode 개발 환경 최적화.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-3 border-t border-pastel-border/60">
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-bg text-[11px] font-bold text-pastel-muted">Git / VSCode</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-bg text-[11px] font-bold text-pastel-muted">Notion / Obsidian</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-pastel-bg text-[11px] font-bold text-pastel-muted">Photoshop</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education & Certifications Summary Bar -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-3xl p-7 border border-pastel-border shadow-card reveal">
+                        <h3 class="text-base font-extrabold text-pastel-text mb-5 flex items-center gap-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-pastel-accent"></span>
+                            Education
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="pb-3 border-b border-pastel-border/60">
+                                <p class="font-extrabold text-pastel-text text-sm sm:text-base">경희사이버대학교 ICT융합콘텐츠전공</p>
+                                <p class="text-xs sm:text-sm text-pastel-muted mt-1">2022.08 ~ 2026.08 졸업 · 학점 3.98 / 4.3</p>
+                            </div>
+                            <div class="pb-3 border-b border-pastel-border/60">
+                                <p class="font-extrabold text-pastel-text text-sm sm:text-base">연세미래교육원 UI/UX 모바일디자인</p>
+                                <p class="text-xs sm:text-sm text-pastel-muted mt-1">2018.11 ~ 2019.05 수료 · 화면구현 / UI 디자인·가이드</p>
+                            </div>
+                            <div>
+                                <p class="font-extrabold text-pastel-text text-sm sm:text-base">De La Salle University (System)</p>
+                                <p class="text-xs sm:text-sm text-pastel-muted mt-1">토목공학과 중퇴 (2010.03 ~ 2011.06) · 학점 4.2 / 4.5</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-7 border border-pastel-border shadow-card reveal" style="transition-delay: 80ms;">
+                        <h3 class="text-base font-extrabold text-pastel-text mb-5 flex items-center gap-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-pastel-accent"></span>
+                            Certifications & Language
+                        </h3>
+                        <ul class="space-y-2 text-sm text-pastel-muted">
+                            <li class="flex items-center justify-between bg-pastel-bg px-4 py-2 rounded-xl">
+                                <span class="font-bold text-pastel-text">웹디자인기능사</span>
+                                <span class="text-xs">2019.04 · 한국산업인력공단</span>
+                            </li>
+                            <li class="flex items-center justify-between bg-pastel-bg px-4 py-2 rounded-xl">
+                                <span class="font-bold text-pastel-text">컴퓨터그래픽스운용기능사</span>
+                                <span class="text-xs">2019.04 · 한국산업인력공단</span>
+                            </li>
+                            <li class="flex items-center justify-between bg-pastel-bg px-4 py-2 rounded-xl">
+                                <span class="font-bold text-pastel-text">1종대형운전면허</span>
+                                <span class="text-xs">2012.05 · 경찰청</span>
+                            </li>
+                            <li class="flex items-center justify-between bg-pastel-accentSoft/60 px-4 py-2 rounded-xl">
+                                <span class="font-bold text-pastel-accent">영어 (English)</span>
+                                <span class="text-xs text-pastel-text font-semibold">일상회화 가능</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Contact Footer -->
+    <footer id="contact" class="bg-pastel-text text-white pt-20 pb-12">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-10 pb-14 border-b border-white/10">
+                <div>
+                    <span class="text-xs font-extrabold tracking-widest text-pastel-accent uppercase block mb-3">Contact</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-snug mb-4">
+                        함께 더 나은 웹 경험을<br>만들고 싶습니다.
+                    </h2>
+                    <p class="text-sm text-white/70">우해민 (Hae-min Woo) · 서울 서초구 양재동</p>
+                </div>
+
+                <div class="space-y-4 w-full md:w-auto">
+                    <div class="flex items-center justify-between gap-4 bg-white/5 border border-white/10 rounded-2xl px-5 py-4">
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider text-white/50 font-bold">Email</p>
+                            <p id="email-text" class="text-base font-bold text-white mt-0.5">whm1001@nate.com</p>
+                        </div>
+                        <button id="copy-email-btn" class="px-4 py-2 rounded-xl bg-pastel-accent hover:bg-pastel-accentHover text-white text-xs font-bold transition-colors shrink-0">
+                            복사하기
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between gap-4 bg-white/5 border border-white/10 rounded-2xl px-5 py-4">
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider text-white/50 font-bold">Phone</p>
+                            <p class="text-base font-bold text-white mt-0.5">010-9985-4077</p>
+                        </div>
+                        <a href="tel:01099854077" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors shrink-0">
+                            전화하기
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+                <p>&copy; 2026 Hae-min Woo. All rights reserved.</p>
+                <p class="px-3 py-1 rounded-full bg-white/5 border border-white/10">포트폴리오 v3 · 실서비스 링크 검증 완료</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Detail Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-pastel-text/60 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-2xl rounded-3xl shadow-modal border border-pastel-border overflow-hidden max-h-[90vh] flex flex-col modal-enter">
+            <div class="p-6 sm:p-8 bg-pastel-surface/70 border-b border-pastel-border flex items-start justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span id="modal-category" class="px-2.5 py-1 rounded-lg bg-pastel-accent text-white text-[11px] font-bold"></span>
+                        <span id="modal-period" class="text-xs font-bold text-pastel-muted"></span>
+                    </div>
+                    <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-pastel-text"></h3>
+                </div>
+                <button id="close-modal-btn" aria-label="닫기" class="p-2 rounded-xl bg-white border border-pastel-border text-pastel-muted hover:text-pastel-accent transition-colors shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-6">
+                <div>
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-pastel-accent mb-2">Overview</h4>
+                    <p id="modal-desc" class="text-sm sm:text-base text-pastel-text leading-[1.8]"></p>
+                </div>
+                <div>
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-pastel-accent mb-3">Key Contributions</h4>
+                    <ul id="modal-details" class="space-y-2.5 text-sm text-pastel-muted leading-[1.7]"></ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-pastel-accent mb-2">Tech & Keywords</h4>
+                    <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+                <!-- Multiple Verified Live View URL Buttons -->
+                <div id="modal-link-wrapper" class="hidden pt-4 border-t border-pastel-border/60">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-pastel-accent mb-3">Live Sites (검증된 실서비스 링크)</h4>
+                    <div id="modal-links-container" class="flex flex-wrap gap-2.5"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Message Box -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-pastel-text text-white text-sm font-bold shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+        이메일 주소가 복사되었습니다!
+    </div>
+
+    <script>
+        // Complete Projects Data with Verified Live URLs
+        const projects = [
+            {
+                id: 'epson',
+                category: 'commerce',
+                categoryLabel: '웹·커머스',
+                title: '한국엡손 (엡손코리아 / 엡손라운지)',
+                period: '2024.10 ~ 2025.06',
+                summary: '메인·고객지원 페이지 리마스터링 및 JS·가상태그 기반 제품 필터링, 데이터 입출력 연동',
+                accentBg: 'from-[#EDE7F6] to-[#E3D8F5]',
+                description: '한국엡손 파견 근무 기간 동안 엡손라운지 및 한국엡손 공식 홈페이지의 리뉴얼과 운영을 담당하며, 단순 퍼블리싱을 넘어 데이터 입출력 시각화와 사용자 동선 중심의 UI 개선을 수행했습니다.',
+                details: [
+                    '엡손라운지 메인페이지 리마스터링 및 개별 이벤트·특가 페이지 제작/유지보수',
+                    '제품 분류 및 상세페이지 JavaScript·가상태그 활용, 제품 필터링 기능 구현',
+                    '게시판 퍼블리싱 및 데이터 입출력 연동, 엠버서더 페이지 배너 디자인 및 인터랙션 개발',
+                    '한국엡손 홈페이지 고객지원 페이지 리마스터링 및 Flexbox 기반 UI 개선',
+                    '백엔드 지원 및 Ajax 기반 데이터 입출력 시각화'
+                ],
+                tags: ['HTML5/CSS3', 'Flexbox', 'JavaScript', '가상태그', 'GUI 디자인'],
+                links: [
+                    { label: '엡손코리아', url: 'https://www.epson.co.kr/' },
+                    { label: '엡손라운지', url: 'https://www.epsonlounge.co.kr/' }
+                ]
+            },
+            {
+                id: 'samsung',
+                category: 'commerce',
+                categoryLabel: '웹·커머스',
+                title: '삼성닷컴 / 갤럭시 캠퍼스 스토어',
+                period: '2023.11 ~ 2024.02',
+                summary: '갤럭시탭 S9 런칭, 갤럭시 AI 사전공개 등 대형 커머스 이벤트 허브 운영 및 반응형 개선',
+                accentBg: 'from-[#E9E2FF] to-[#F3ECFF]',
+                description: '대규모 트래픽이 발생하는 삼성닷컴 및 갤럭시 캠퍼스 스토어의 이벤트·제품 페이지 운영 및 유지보수를 수행하며 안정적인 반응형 UI를 지원했습니다.',
+                details: [
+                    '이벤트 허브 유지보수, 매장픽업 안내, 베스트 리뷰어 챌린지, 패밀리몰 타임세일 운영',
+                    '삼성 갤럭시탭 S9 런칭 및 삼성 갤럭시 AI 사전공개 페이지 퍼블리싱',
+                    '반응형 뷰포트 높이에 따라 동적으로 높이가 변경되는 앵커메뉴 스크립트 개선'
+                ],
+                tags: ['반응형 웹', '이벤트 허브', 'JavaScript', '대형 커머스'],
+                links: [
+                    { label: '갤럭시탭 S9', url: 'https://www.samsung.com/sec/ai-sub-mobile/SM-X710NZAAKOO-subscribe2-d2c/SM-X710NZAAKOO/' },
+                    { label: '이벤트허브', url: 'https://www.samsungebiz.com/event/galaxycampus/gcseventhub/' }
+                ]
+            },
+            {
+                id: 'doosan',
+                category: 'interaction',
+                categoryLabel: '인터랙션·기업',
+                title: '두산건설 그룹 (두산건설 / 두산위브 / 골프단)',
+                period: '2022.08 ~ 2023.05',
+                summary: '컴포넌트식 JS 설계, GSAP ScrollTrigger 모션 및 Vimeo AJAX 영상 연동',
+                accentBg: 'from-[#E5DEFA] to-[#F5F1FC]',
+                description: '두산건설, 두산위브, 두산건설 골프단 등 3개 핵심 브랜드 웹사이트의 인터랙션과 프론트 구조를 담당하며 재사용성과 코드 품질을 극대화했습니다.',
+                details: [
+                    '[두산건설] Swiper, fullPage, AOS 적용 및 컴포넌트식 JS 구축(use strict 기반 결함 개선), 사업실적 그래프 속성 입력형 변형',
+                    '[두산위브] 브랜드스토리 GSAP ScrollTrigger 모션 및 팝업 연동 서버 브릿지 스크립트, 메일링 페이지 하드코딩',
+                    '[두산건설 골프단] Splide 적용, 선수 전용 팝업 Vimeo 영상 AJAX 데이터 추출·출력',
+                    '갤러리 이미지·동영상 기기별 크기 자동 최적화 및 범용 하이라이트 애니메이션 구현'
+                ],
+                tags: ['GSAP', 'Swiper', 'Splide', 'use strict', 'AJAX'],
+                links: [
+                    { label: '두산건설', url: 'https://www.doosanenc.com/' },
+                    { label: '두산위브', url: 'https://www.weveapt.co.kr/index.do' },
+                    { label: '두산건설 골프단', url: 'https://www.doosanenc.com/intrcn/sports/sportsInfo.do#secondPage' }
+                ]
+            },
+            {
+                id: 'unicef',
+                category: 'public',
+                categoryLabel: '공공·콘텐츠',
+                title: '유니세프 캠페인 (달력그림그리기 / 어린이날 100주년)',
+                period: '2022.04 ~ 2022.07',
+                summary: 'fullPage 스크롤, 텍스트 로드 인터랙션, FAQ 아코디언 및 신청서 폼 팝업',
+                accentBg: 'from-[#F1ECFA] to-[#E7DDF8]',
+                description: '유니세프의 주요 캠페인 사이트 2종(어린이날 100주년 기념 홈페이지, 달력 그림 그리기 공모전)을 퍼블리싱하며 친근하고 직관적인 인터랙션을 구현했습니다.',
+                details: [
+                    '[어린이날 100주년] fullPage 스크롤 라이브러리 활용, 메인 텍스트 로드 인터랙션',
+                    '이모티콘 홍보 슬라이드 배너 및 FAQ 아코디언 UI 구현',
+                    '[달력 그림 그리기 공모전] GNB 메뉴 앵커 구현 및 배경 오브젝트 움직임 효과',
+                    '참가 신청서 폼 팝업 퍼블리싱 및 반응형 대응'
+                ],
+                tags: ['fullPage.js', '인터랙션', '아코디언 UI', '반응형'],
+                links: [
+                    { label: '달력그림그리기 공모전', url: 'https://www.unicef.or.kr/campaign/cal/?trackcode=22cal_event' },
+                    { label: '어린이날 100주년 기념', url: 'https://www.unicef.or.kr/campaign/100th-childrens-day/' }
+                ]
+            },
+            {
+                id: 'renewus',
+                category: 'interaction',
+                categoryLabel: '인터랙션·기업',
+                title: '환경시설관리주식회사 (현 리뉴어스 개편)',
+                period: '2022.03 ~ 2022.06',
+                summary: '메인 플로팅 카운팅 이펙트, 동적 패럴렉스 및 수처리 페이지 슬라이더 연동',
+                accentBg: 'from-[#EAE3F7] to-[#F7F4FC]',
+                description: 'SK 계열사 환경시설관리주식회사(현 리뉴어스)의 공식 홈페이지를 구축하며 동적 시각 효과와 반응형 인터랙션 최적화를 담당했습니다.',
+                details: [
+                    '메인 도입부 플로팅 카운팅 이펙트 및 중반부 동적 패럴렉스 구현',
+                    '서브메뉴 포커싱 및 수처리 페이지 슬라이더 연동 시스템 구축',
+                    '반응형 환경에서의 인터랙션 최적화 작업'
+                ],
+                tags: ['패럴렉스', '카운팅 이펙트', '슬라이더 연동', '반응형'],
+                links: [
+                    { label: '리뉴어스 공식 사이트', url: 'https://www.renewus.co.kr/index.do' }
+                ]
+            },
+            {
+                id: 'topes',
+                category: 'interaction',
+                categoryLabel: '인터랙션·기업',
+                title: '토페스 (TOPES)',
+                period: '2022.06 ~ 2022.08',
+                summary: '교통지원시스템 전문기업 홈페이지 전체 퍼블리싱 및 솔루션 인터랙션 설계',
+                accentBg: 'from-[#E8E0F8] to-[#F5F1FC]',
+                description: '교통지원시스템 전문기업 토페스(TOPES)의 공식 홈페이지 전체 퍼블리싱을 전담하며 솔루션 페이지의 직관적인 인터랙션 설계에 중점을 두었습니다.',
+                details: [
+                    '전체 페이지 퍼블리싱 및 적응형 레이아웃 구축',
+                    '핵심 솔루션 페이지 인터랙션 설계 및 UI 구현'
+                ],
+                tags: ['전체 퍼블리싱', '솔루션 인터랙션', '적응형'],
+                links: [
+                    { label: '토페스 공식 사이트', url: 'http://www.topes.co.kr/html/common/main.asp' }
+                ]
+            },
+            {
+                id: 'sunny-island',
+                category: 'public',
+                categoryLabel: '공공·콘텐츠',
+                title: '써니아일랜드 (3종 대표사이트)',
+                period: '2019.08 ~ 2019.11',
+                summary: '오세이프(OSAFE), 어린이교통안전연구소, 어뮤즈랩 메인 퍼블리싱 및 디자인',
+                accentBg: 'from-[#EFE8FA] to-[#E5DBF5]',
+                description: '써니아일랜드 산하 3개 대표사이트의 메인 페이지 디자인과 퍼블리싱을 담당하며 각 기관의 특성에 맞는 정보 구조를 설계했습니다.',
+                details: [
+                    '안전연구소 OSAFE 메인 퍼블리싱 및 디자인',
+                    '어린이교통안전연구소 메인 퍼블리싱 및 디자인',
+                    '어뮤즈랩(Amuselab) 메인 퍼블리싱 및 디자인'
+                ],
+                tags: ['메인 퍼블리싱', 'UI 디자인', '반응형'],
+                links: [
+                    { label: '오세이프 (OSAFE)', url: 'https://osafe.kr/' },
+                    { label: '어린이교통안전연구소', url: 'http://childlab.osafe.kr/' },
+                    { label: '어뮤즈랩', url: 'http://www.amuselab.co.kr/' }
+                ]
+            },
+            {
+                id: 'suwon-welfare',
+                category: 'public',
+                categoryLabel: '공공·콘텐츠',
+                title: '수원시비정규직노동자복지센터',
+                period: '2019.11 ~ 2019.12',
+                summary: '기존 홈페이지 대체 리뉴얼, GNB·UI 디자인 및 반응형 메인 퍼블리싱',
+                accentBg: 'from-[#F1ECFA] to-[#E6DCF6]',
+                description: '수원시비정규직노동자복지센터의 기존 홈페이지를 대체하는 전면 리뉴얼 프로젝트에서 메인 퍼블리싱과 UI 디자인을 수행했습니다.',
+                details: [
+                    '메인 퍼블리싱 담당 및 반응형 레이아웃 구현',
+                    'GNB 메뉴 및 전반적인 UI 디자인 개선',
+                    '기본기를 활용한 세부 기능 연구 및 반영'
+                ],
+                tags: ['리뉴얼', 'GNB/UI 디자인', '반응형', '공공기관'],
+                links: []
+            },
+            {
+                id: 'jeju-honey',
+                category: 'commerce',
+                categoryLabel: '웹·커머스',
+                title: '제주벌꿀영농조합법인 (고도몰)',
+                period: '2019.09 ~ 2019.11',
+                summary: '고도몰 기반 쇼핑몰 셋업/커스텀, 로고·배너·상세페이지 디자인 기여',
+                accentBg: 'from-[#EDE7F6] to-[#E2D7F4]',
+                description: '고도몰 솔루션을 활용한 쇼핑몰 셋업 및 커스텀 프로젝트로, 메인 퍼블리싱과 브랜드 그래픽 에셋 제작에 참여했습니다.',
+                details: [
+                    '고도몰 기반 쇼핑몰 셋업 및 메인 퍼블리싱 담당',
+                    '로고, 메뉴, 상품 배너 디자인 기여',
+                    '상세설명 페이지 포스터 작업 기여'
+                ],
+                tags: ['고도몰', '커머스 커스텀', '메인 퍼블리싱', '디자인'],
+                links: [
+                    { label: '제주벌꿀 쇼핑몰', url: 'https://www.jejuhoney.co.kr/' }
+                ]
+            },
+            {
+                id: 'ggpi',
+                category: 'public',
+                categoryLabel: '공공·콘텐츠',
+                title: '경기도공공보건의료지원단',
+                period: '2020.09 ~ 2020.12',
+                summary: '리뉴얼 홈페이지 메인 퍼블리싱, 반응형, 배너·앵커·슬라이드 메뉴 구축',
+                accentBg: 'from-[#F3EEFB] to-[#E7DEF7]',
+                description: '경기도공공보건의료지원단 홈페이지 리뉴얼 프로젝트에서 메인 퍼블리싱과 반응형 인터페이스 구현을 담당했습니다.',
+                details: [
+                    '메인 퍼블리싱 및 반응형 웹 구현',
+                    '배너, 앵커 메뉴 및 슬라이드 메뉴 디자인·퍼블리싱'
+                ],
+                tags: ['공공기관', '리뉴얼', '반응형', '슬라이드 메뉴'],
+                links: [
+                    { label: '지원단 공식 사이트', url: 'https://www.ggpi.or.kr/' }
+                ]
+            },
+            {
+                id: 'pumpkin-blog',
+                category: 'public',
+                categoryLabel: '공공·콘텐츠',
+                title: '디자인펌킨 자사 블로그포스팅 운영',
+                period: '2019.08 ~ 2021.07',
+                summary: '마케팅 홍보용 자사 블로그 콘텐츠 기획 및 정기 포스팅 운영',
+                accentBg: 'from-[#EFE8FA] to-[#E4DAF5]',
+                description: '자사 서비스 및 포트폴리오 홍보를 위한 마케팅용 블로그 포스팅을 2년간 정기적으로 기획·작성하며 콘텐츠 커뮤니케이션 역량을 쌓았습니다.',
+                details: [
+                    '웹 구축 사례 및 디자인 인사이트를 담은 마케팅 홍보용 포스팅 제작',
+                    '방문자 가독성을 고려한 시각 자료 구성 및 정기 발행 프로세스 운영'
+                ],
+                tags: ['콘텐츠 운영', '마케팅 협업', '블로그'],
+                links: [
+                    { label: '네이버 블로그 예시', url: 'https://blog.naver.com/designpk01/221595342197' }
+                ]
+            },
+            {
+                id: 'shared-diary',
+                category: 'archive',
+                categoryLabel: '아카이브',
+                title: '공유 일기장 (로컬스토리지 프로토타입)',
+                period: '2023.11 ~ 2024.02',
+                summary: 'LocalStorage 기반 데이터 CRUD, 무작위 7자리 ID 생성·중복검사 및 기획·PT',
+                accentBg: 'from-[#EDE8F7] to-[#F6F3FB]',
+                description: '비스톤스 재직 중 진행한 프로토타입 프로젝트로, 순수 JavaScript와 LocalStorage를 활용해 데이터 입출력 메커니즘을 설계하고 발표했습니다.',
+                details: [
+                    'LocalStorage 데이터 입출력 및 유효성 검사 스크립트 담당',
+                    '일기 작성 시 무작위 7자리 ID값 생성, 정렬 및 중복검사 메커니즘 구현',
+                    '플랫폼 아이디어 기획, 디자인 스토리보드 기여 및 기술 설명 PT 진행'
+                ],
+                tags: ['Vanilla JS', 'LocalStorage', 'CRUD', '프로토타입'],
+                links: []
+            },
+            {
+                id: 'ajou-softcon',
+                category: 'archive',
+                categoryLabel: '아카이브',
+                title: '아주대학교 AJOU SOFTCON 2020-1',
+                period: '2020.06 ~ 2020.07',
+                summary: '비대면 온라인 콘테스트 홈페이지 디자인 시안·메인 퍼블리싱·반응형 UI',
+                accentBg: 'from-[#EAE3F7] to-[#F5F1FC]',
+                description: '코로나19로 인한 비대면 온라인 콘테스트를 위한 홈페이지를 제작했으며, 설계한 프레임워크가 이후 업데이트에서도 계속 활용되고 있습니다.',
+                details: [
+                    '전반적인 메인 퍼블리싱 담당 및 디자인 시안 직접 제작',
+                    '반응형 UI 설계 및 jQuery 기반 페이징 전환 기능 구현'
+                ],
+                tags: ['디자인·퍼블리싱', '반응형 UI', 'jQuery'],
+                links: []
+            },
+            {
+                id: 'shingu-webzine',
+                category: 'archive',
+                categoryLabel: '아카이브',
+                title: '신구대학교 2021학년도 입학안내 웹진',
+                period: '2020.10 ~ 2020.11',
+                summary: '입학안내 모집 종합 웹진 디자인 개량 및 조립식 프레임워크 리퍼블리싱',
+                accentBg: 'from-[#F0EBF9] to-[#E6DCF5]',
+                description: '자사 웹진 프레임을 디자인적으로 개량하고 리퍼블리싱하여 입시 정보의 가독성을 높인 종합 웹진을 제작했습니다.',
+                details: [
+                    '디자인 시안 직접 제작 및 자사 웹진 프레임 개량',
+                    '조립식 프레임워크 메인, 인트로, 분할 섹션 제작'
+                ],
+                tags: ['웹진', '리퍼블리싱', '조립식 프레임워크'],
+                links: []
+            },
+            {
+                id: 'ippc-2019',
+                category: 'archive',
+                categoryLabel: '아카이브',
+                title: 'IP보호 컨퍼런스 2019',
+                period: '2019.11 (약 2주)',
+                summary: 'IPPC 주관 컨퍼런스 홈페이지 컴팩트 디자인 및 신속 퍼블리싱',
+                accentBg: 'from-[#ECE6F7] to-[#F6F3FB]',
+                description: 'IPPC에서 주관하는 IP보호 컨퍼런스 2019 홈페이지를 짧은 일정 내에 컴팩트한 디자인과 군더더기 없는 코드로 구축했습니다.',
+                details: [
+                    '컴팩트한 UI 디자인 및 효율적 코딩 작업',
+                    '작업 시간 최소화 및 안정적 오픈'
+                ],
+                tags: ['컨퍼런스', '신속 구축', 'UI 디자인'],
+                links: []
+            },
+            {
+                id: 'suwon-webzine',
+                category: 'archive',
+                categoryLabel: '아카이브 · 종료',
+                title: 'e수원뉴스 와글와글수원 웹진 및 칼럼',
+                period: '2019.07 ~ 2021.07',
+                summary: '수원시청 운영 웹진 및 정기 칼럼(법률·공감·건강·세무) 디자인·퍼블리싱 (서비스 종료)',
+                accentBg: 'from-[#ECE8F4] to-[#E2DCEB]',
+                description: '수원시청에서 운영하는 공식 웹진 및 정기 칼럼의 디자인과 퍼블리싱을 2년 이상 전담했습니다. (현재 해당 웹진 URL은 운영 종료되어 링크가 제외되었습니다.)',
+                details: [
+                    'e수원뉴스 와글와글수원 웹진 정기 발행 디자인 및 반응형 퍼블리싱',
+                    '법률·공감·건강·세무 등 다양한 테마의 칼럼 레이아웃 제작 및 운영',
+                    '현재 서비스 종료(아카이브 보관)'
+                ],
+                tags: ['웹진·칼럼', '공공기관', '종료/아카이브'],
+                links: []
+            }
+        ];
+
+        const gridEl = document.getElementById('projects-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const modal = document.getElementById('project-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        // Render Projects
+        function renderProjects(filter = 'all') {
+            gridEl.innerHTML = '';
+            const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+
+            filtered.forEach(p => {
+                const card = document.createElement('article');
+                card.className = 'group bg-white rounded-3xl border border-pastel-border overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 flex flex-col cursor-pointer hover:-translate-y-1';
+                card.innerHTML = `
+                    <div class="h-40 bg-gradient-to-br ${p.accentBg} p-6 flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-white/85 backdrop-blur-sm text-[11px] font-extrabold text-pastel-accent">${p.categoryLabel}</span>
+                            <span class="text-[11px] font-bold text-pastel-muted">${p.period}</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-pastel-text leading-snug group-hover:text-pastel-accent transition-colors">${p.title}</h3>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <p class="text-sm text-pastel-muted leading-[1.75] mb-5">${p.summary}</p>
+                        <div class="flex flex-wrap gap-1.5 pt-4 border-t border-pastel-border/60">
+                            ${p.tags.slice(0, 3).map(t => `<span class="px-2.5 py-1 rounded-lg bg-pastel-bg text-[11px] font-bold text-pastel-muted">${t}</span>`).join('')}
+                            <span class="ml-auto text-xs font-extrabold text-pastel-accent group-hover:translate-x-0.5 transition-transform">자세히 →</span>
+                        </div>
+                    </div>
+                `;
+                card.addEventListener('click', () => openModal(p));
+                gridEl.appendChild(card);
+            });
+        }
+
+        // Open Project Modal
+        function openModal(project) {
+            document.getElementById('modal-category').textContent = project.categoryLabel;
+            document.getElementById('modal-period').textContent = project.period;
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-desc').textContent = project.description;
+
+            const detailsEl = document.getElementById('modal-details');
+            detailsEl.innerHTML = project.details.map(d => `
+                <li class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-pastel-accent mt-2 shrink-0"></span>
+                    <span>${d}</span>
+                </li>
+            `).join('');
+
+            const tagsEl = document.getElementById('modal-tags');
+            tagsEl.innerHTML = project.tags.map(t => `
+                <span class="px-3 py-1 rounded-lg bg-pastel-surface text-pastel-accent text-xs font-bold">${t}</span>
+            `).join('');
+
+            // Multiple Verified Live View URL Buttons
+            const linkWrapper = document.getElementById('modal-link-wrapper');
+            const linksContainer = document.getElementById('modal-links-container');
+            linksContainer.innerHTML = '';
+
+            if (Array.isArray(project.links) && project.links.length > 0) {
+                project.links.forEach(item => {
+                    if (item.url && /^https?:\/\//i.test(item.url)) {
+                        const a = document.createElement('a');
+                        a.href = item.url;
+                        a.target = '_blank';
+                        a.rel = 'noopener noreferrer';
+                        a.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-pastel-accent hover:bg-pastel-accentHover text-white text-xs sm:text-sm font-bold shadow-soft transition-all hover:-translate-y-0.5';
+                        a.innerHTML = `<span>${item.label}</span><span class="text-xs opacity-90">바로가기 ↗</span>`;
+                        linksContainer.appendChild(a);
+                    }
+                });
+                linkWrapper.classList.toggle('hidden', linksContainer.children.length === 0);
+            } else {
+                linkWrapper.classList.add('hidden');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Filter Handling
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderProjects(btn.dataset.filter);
+            });
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Navbar scroll background
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 24) {
+                navbar.classList.add('border-pastel-border', 'shadow-sm');
+                navbar.classList.remove('border-transparent');
+            } else {
+                navbar.classList.remove('border-pastel-border', 'shadow-sm');
+                navbar.classList.add('border-transparent');
+            }
+        });
+
+        // Copy Email using execCommand for iframe compatibility
+        const copyBtn = document.getElementById('copy-email-btn');
+        const toast = document.getElementById('toast');
+        copyBtn.addEventListener('click', () => {
+            const email = document.getElementById('email-text').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = email;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                toast.classList.remove('opacity-0', 'translate-y-2');
+                toast.classList.add('opacity-100', 'translate-y-0');
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'translate-y-2');
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                }, 2200);
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(textarea);
+        });
+
+        // Scroll Reveal Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Initial Render
+        renderProjects('all');
+    </script>
+</body>
+</html>
